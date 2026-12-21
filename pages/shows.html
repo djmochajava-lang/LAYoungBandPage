@@ -1305,15 +1305,11 @@
   #shows .venue-list { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 0.5rem; }
   #shows .venue-badge { padding: 0.4rem 0.75rem; font-size: 0.8rem; }
 }
-#shows .tour-book-link { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; margin-top: 0.5rem; padding: 0 0.75rem; font-size: 0.9rem; color: rgba(255,215,0,0.85); text-decoration: underline; text-underline-offset: 3px; }
-#shows .tour-book { text-align: center; margin: 2.25rem auto 0; max-width: 420px; }
-#shows .tour-book p { margin: 0 0 0.75rem; font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.7); }
-#shows .tour-book-btn { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 48px; background: transparent; color: var(--color-primary, #ffd700); border: 1.5px solid var(--color-primary, #ffd700); text-decoration: none; text-align: center; }
-#shows .tour-book-btn:hover { background: rgba(255,215,0,0.12); }
+#shows .tour-see-past { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; margin-top: 0.5rem; padding: 0 0.75rem; font: inherit; font-size: 0.9rem; color: rgba(255,215,0,0.9); background: none; border: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+#shows .past-clip { position: relative; width: 100%; aspect-ratio: 16 / 9; margin: 0.25rem 0 0.9rem; background: #000; border: 1px solid rgba(255,215,0,0.35); border-radius: 10px; overflow: hidden; }
+#shows .past-clip iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 #shows #ticket-fallback .night-cta-row .btn { width: 100%; white-space: nowrap; letter-spacing: 0.08em; padding-left: 0.5rem; padding-right: 0.5rem; }
-#shows .tour-book-btn { letter-spacing: 0.04em; font-size: 0.95rem; padding: 0.6rem 0.75rem; text-transform: none; }
 #shows .venue-badge { width: auto; flex: 0 0 auto; }
-@media print { #shows .tour-book, #shows .tour-book-link { display: none !important; } }
 </style>
 <section class="section tour-section" id="shows">
   <div class="container">
@@ -1361,11 +1357,11 @@
           and tickets are announced.
         </p>
         <!-- Owner 2026-12-21: the 2027 note is the only message here between tours. Wording and the booking
-             link per the Experience Owner review 12-21. Button label matches the Linktree "Get 2027 Alerts". -->
+             per the Experience Owner review 12-21. Owner 12-21 (later): booking is a separate concern, so no booking link here. Button label matches the Linktree "Get 2027 Alerts". -->
         <div class="night-cta-row" style="margin-top:1.25rem;">
           <button id="night-cta-notify" class="btn btn-primary btn-large" hidden>Get 2027 Alerts</button>
         </div>
-        <a class="tour-book-link" href="https://goldbottoment-llc.com/#ent-quote" target="_blank" rel="noopener" aria-label="Booking an event? Request info (opens in a new tab)">Booking an event? Request info</a>
+        <button type="button" id="tour-see-past" class="tour-see-past">See what our shows are like</button>
       </div>
 
       <!-- Transient trouble state (2026-07-23 stale-while-revalidate fix): the
@@ -1460,8 +1456,8 @@
          contact_submissions (form_type 'ticket-notify') exactly like the other
          Notify buttons; the SoR reconciler keys them by show_key = the venue id.
          ========================================================= -->
-    <h2 class="section-title">Past Performances</h2>
-    <p class="section-subtitle">Recent rooms: Blues Alley, City Winery, Keystone Korner. Be the first to know when she returns.</p>
+    <h2 class="section-title" id="past-performances-title">Past Performances</h2>
+    <p class="section-subtitle">See and hear what a night with L.A. Young &amp; Soul Society&trade; is like. Play a clip from each show, right here.</p>
 
     <div class="ticket-events-grid" id="past-performances">
       <!-- City Winery Pittsburgh — Sun Dec 20, 2026 brunch (performed). Moved here 2026-12-21 (owner), top of the list
@@ -1515,7 +1511,7 @@
         </div>
         <p class="event-card-desc">Thank you, D.C.! L.A. Young &amp; Soul Society&trade; returned to the Feast and donated the full band&rsquo;s performance as Safeway and Events DC served a Thanksgiving meal of hope to 5,000 D.C. neighbors. The band was the Feast&rsquo;s named entertainment for five straight live editions, 2017&ndash;2023.</p>
         <div class="event-summary-row"><div class="event-summary-info"><span class="event-summary-price community-note">Performed Wednesday, November 25, 2026 &middot; a donated performance</span></div></div>
-        <div class="event-card-actions" style="grid-template-columns:1fr;"><button type="button" class="btn btn-primary btn-large lay-notify-btn" data-notify-id="venue-feast-of-sharing-dc" data-notify-name="Safeway Feast of Sharing" data-notify-state="past" data-notify-wants="return-venue">Notify me when she&rsquo;s back at the Feast of Sharing</button><a class="btn btn-large tier-btn-notify" href="https://www.youtube.com/watch?v=hHDhTk49nls" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;" aria-label="Watch the clip of L.A. Young &amp; Soul Society live at the 2026 Safeway Feast of Sharing on YouTube (opens in a new tab)">Watch the clip on YouTube</a></div>
+        <div class="event-card-actions" style="grid-template-columns:1fr;"><button type="button" class="btn btn-primary btn-large lay-notify-btn" data-notify-id="venue-feast-of-sharing-dc" data-notify-name="Safeway Feast of Sharing" data-notify-state="past" data-notify-wants="return-venue">Notify me when she&rsquo;s back at the Feast of Sharing</button><a class="btn btn-large tier-btn-notify past-clip-btn" href="https://www.youtube.com/watch?v=hHDhTk49nls" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;" aria-label="Watch the clip of L.A. Young &amp; Soul Society live at the 2026 Safeway Feast of Sharing (plays on this page)">Watch the clip</a></div>
       </div>
       <!-- Blues Alley, Washington DC — Thu Nov 19, 2026 (performed; 7:00 PM show SOLD OUT per Blues Alley's GM 11-17).
            Moved here 2026-11-26 (owner), below the Feast (newest first). Uses the show's own event card, as St. Louis does. -->
@@ -1525,7 +1521,7 @@
         <div class="event-card-date">Thursday, November 19, 2026 &middot; Blues Alley, Washington, DC</div>
         <p class="event-card-desc">Thank you, D.C.! Phyllis Hyman&rsquo;s songs came back to the Blues Alley stage she once played, and the 7:00 PM show sold out. L.A. Young &amp; Soul Society&trade; can&rsquo;t wait to come back. <span style="display:block; margin-top:.5rem; font-size:.78rem; opacity:.78">An independent production, not affiliated with or endorsed by the Estate of Phyllis Hyman.</span></p>
         <div class="event-summary-row"><div class="event-summary-info"><span class="event-summary-price event-summary-ext">Performed Thursday, November 19, 2026</span></div></div>
-        <div class="event-card-actions" style="grid-template-columns:1fr;"><button type="button" class="btn btn-primary btn-large lay-notify-btn" data-notify-id="venue-blues-alley-washington-dc" data-notify-name="Blues Alley" data-notify-state="past" data-notify-wants="return-venue">Notify me when she&rsquo;s back at Blues Alley</button><a class="btn btn-large tier-btn-notify" href="https://www.youtube.com/watch?v=qH0MAvL9Rds" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;" aria-label="Watch the clip of Meet Me on the Moon, live at Blues Alley, 9:30 PM show, on YouTube (opens in a new tab)">Watch the clip: &ldquo;Meet Me on the Moon&rdquo;</a><a class="btn btn-large tier-btn-notify" href="https://www.youtube.com/watch?v=FUdPBNnr8bQ" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;" aria-label="Watch the clip of You Know How to Love Me, live at Blues Alley, 7:00 PM show, on YouTube (opens in a new tab)">Watch the clip: &ldquo;You Know How to Love Me&rdquo;</a></div>
+        <div class="event-card-actions" style="grid-template-columns:1fr;"><button type="button" class="btn btn-primary btn-large lay-notify-btn" data-notify-id="venue-blues-alley-washington-dc" data-notify-name="Blues Alley" data-notify-state="past" data-notify-wants="return-venue">Notify me when she&rsquo;s back at Blues Alley</button><a class="btn btn-large tier-btn-notify past-clip-btn" href="https://www.youtube.com/watch?v=qH0MAvL9Rds" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;" aria-label="Watch the clip of Meet Me on the Moon, live at Blues Alley, 9:30 PM show (plays on this page)">Watch the clip: &ldquo;Meet Me on the Moon&rdquo;</a><a class="btn btn-large tier-btn-notify past-clip-btn" href="https://www.youtube.com/watch?v=FUdPBNnr8bQ" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;" aria-label="Watch the clip of You Know How to Love Me, live at Blues Alley, 7:00 PM show (plays on this page)">Watch the clip: &ldquo;You Know How to Love Me&rdquo;</a></div>
       </div>
       <!-- City Winery St. Louis — Thu Nov 5, 2026 (performed). Moved here 2026-11-08 (owner), above Chicago
            (newest first). No photo from the night is on file yet, so it uses the show's own event card, as
@@ -1536,7 +1532,7 @@
         <div class="event-card-date">Thursday, November 5, 2026 &middot; City Winery St. Louis</div>
         <p class="event-card-desc">Thank you, St. Louis! Our first night at City Winery St. Louis was one to remember. L.A. Young &amp; Soul Society&trade; can&rsquo;t wait to come back. <span style="display:block; margin-top:.5rem; font-size:.78rem; opacity:.78">An independent production, not affiliated with or endorsed by the Estate of Phyllis Hyman.</span></p>
         <div class="event-summary-row"><div class="event-summary-info"><span class="event-summary-price event-summary-ext">Performed Thursday, November 5, 2026</span></div></div>
-        <div class="event-card-actions" style="grid-template-columns:1fr;"><button type="button" class="btn btn-primary btn-large lay-notify-btn" data-notify-id="venue-city-winery-st-louis" data-notify-name="City Winery St. Louis" data-notify-state="past" data-notify-wants="return-venue">Notify me when she&rsquo;s back at City Winery St. Louis</button><a class="btn btn-large tier-btn-notify" href="https://www.youtube.com/watch?v=odXmo6eyXBk" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;" aria-label="Watch the clip of L.A. Young &amp; Soul Society live at City Winery St. Louis on YouTube (opens in a new tab)">Watch the clip on YouTube</a></div>
+        <div class="event-card-actions" style="grid-template-columns:1fr;"><button type="button" class="btn btn-primary btn-large lay-notify-btn" data-notify-id="venue-city-winery-st-louis" data-notify-name="City Winery St. Louis" data-notify-state="past" data-notify-wants="return-venue">Notify me when she&rsquo;s back at City Winery St. Louis</button><a class="btn btn-large tier-btn-notify past-clip-btn" href="https://www.youtube.com/watch?v=odXmo6eyXBk" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;" aria-label="Watch the clip of L.A. Young &amp; Soul Society live at City Winery St. Louis (plays on this page)">Watch the clip</a></div>
       </div>
       <!-- City Winery Chicago — Tue Nov 3, 2026 (performed). Moved here 2026-11-04 (owner): his photo of the
            full room from the sound booth + a thank-you, above Keystone (newest first). The second button is the
@@ -1548,7 +1544,7 @@
         <div class="event-card-date">Tuesday, November 3, 2026 &middot; City Winery Chicago</div>
         <p class="event-card-desc">Thank you, Chicago! You filled City Winery and made our first night in the Windy City one to remember. L.A. Young &amp; Soul Society&trade; can&rsquo;t wait to come back. <span style="display:block; margin-top:.5rem; font-size:.78rem; opacity:.78">An independent production, not affiliated with or endorsed by the Estate of Phyllis Hyman.</span></p>
         <div class="event-summary-row"><div class="event-summary-info"><span class="event-summary-price event-summary-ext">Performed Tuesday, November 3, 2026</span></div></div>
-        <div class="event-card-actions" style="grid-template-columns:1fr;"><button type="button" class="btn btn-primary btn-large lay-notify-btn" data-notify-id="venue-city-winery-chicago" data-notify-name="City Winery Chicago" data-notify-state="past" data-notify-wants="return-venue">Notify me when she&rsquo;s back at City Winery Chicago</button><a class="btn btn-large tier-btn-notify" href="https://www.youtube.com/watch?v=SQNSCITjV_Y" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;" aria-label="Watch the clip of L.A. Young &amp; Soul Society live at City Winery Chicago on YouTube (opens in a new tab)">Watch the clip on YouTube</a></div>
+        <div class="event-card-actions" style="grid-template-columns:1fr;"><button type="button" class="btn btn-primary btn-large lay-notify-btn" data-notify-id="venue-city-winery-chicago" data-notify-name="City Winery Chicago" data-notify-state="past" data-notify-wants="return-venue">Notify me when she&rsquo;s back at City Winery Chicago</button><a class="btn btn-large tier-btn-notify past-clip-btn" href="https://www.youtube.com/watch?v=SQNSCITjV_Y" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;" aria-label="Watch the clip of L.A. Young &amp; Soul Society live at City Winery Chicago (plays on this page)">Watch the clip</a></div>
       </div>
       <!-- Keystone Korner Baltimore — Wed Oct 7, 2026 (performed). Watch link (owner 2026-10-15)
            = the public 1:41 clip on L.A.'s channel, kbUcSR6ndbU. Always say "clip", never
@@ -1559,7 +1555,7 @@
         <div class="event-card-date">Wednesday, October 7, 2026 &middot; Keystone Korner Baltimore</div>
         <p class="event-card-desc">One night in Baltimore&rsquo;s storied listening room &mdash; soul, R&amp;B, jazz and blues, all live, nothing on tape &mdash; as L.A. Young returned to the city she has played since 2007.</p>
         <div class="event-summary-row"><div class="event-summary-info"><span class="event-summary-price event-summary-ext">Performed Wednesday, October 7, 2026</span></div></div>
-        <div class="event-card-actions" style="grid-template-columns:1fr;"><button type="button" class="btn btn-primary btn-large lay-notify-btn" data-notify-id="venue-keystone-korner-baltimore" data-notify-name="Keystone Korner Baltimore" data-notify-state="past" data-notify-wants="return-venue">Notify me when she&rsquo;s back at Keystone</button><a class="btn btn-large tier-btn-notify" href="https://www.youtube.com/watch?v=kbUcSR6ndbU" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;" aria-label="Watch the clip of L.A. Young &amp; Soul Society live at Keystone Korner Baltimore on YouTube (opens in a new tab)">Watch the clip on YouTube</a></div>
+        <div class="event-card-actions" style="grid-template-columns:1fr;"><button type="button" class="btn btn-primary btn-large lay-notify-btn" data-notify-id="venue-keystone-korner-baltimore" data-notify-name="Keystone Korner Baltimore" data-notify-state="past" data-notify-wants="return-venue">Notify me when she&rsquo;s back at Keystone</button><a class="btn btn-large tier-btn-notify past-clip-btn" href="https://www.youtube.com/watch?v=kbUcSR6ndbU" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;" aria-label="Watch the clip of L.A. Young &amp; Soul Society live at Keystone Korner Baltimore (plays on this page)">Watch the clip</a></div>
       </div>
     </div>
 
@@ -1596,11 +1592,8 @@
          ticket zone (S2 §2g — the page's soul now leads, not trails). One
          embed per page; the videos page (S4) is the media home. -->
 
-    <!-- Booking path for promoters (EO 12-21: a real button under the venue list, not a 16px link) -->
-    <div class="tour-book">
-      <p>Booking inquiries</p>
-      <a class="btn btn-large tour-book-btn" href="https://goldbottoment-llc.com/#ent-quote" target="_blank" rel="noopener" aria-label="Book L.A. Young &amp; Soul Society: request info (opens in a new tab)">Book L.A. Young &amp; Soul Society&trade;</a>
-    </div>
+    <!-- Owner 2026-12-21: separation of concerns. This page = upcoming + past performances only. Booking links live on
+         the Connect page and the Gold Bottom site, never here. -->
 
     <!-- PAGE FOOTER (shows on mobile only) -->
     <footer class="page-footer">
@@ -4388,6 +4381,35 @@
     // Past Performances (owner 2026-10-09): venue-scoped "notify me when she's back" buttons.
     var pastGrid = $('past-performances');
     if (pastGrid) { LayNotify.wire(pastGrid); LayNotify.applyConfirmed(pastGrid); }
+    // Owner 2026-12-21: fans see what a show is like without leaving the page. A clip button plays the
+    // clip inside its own card (same youtube-nocookie embed the Videos page uses). No JS ⇒ the link still opens YouTube.
+    if (pastGrid) {
+      pastGrid.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a.past-clip-btn');
+        if (!a) return;
+        var m = /[?&]v=([A-Za-z0-9_-]{6,})/.exec(a.getAttribute('href') || '');
+        var card = a.closest('.event-card');
+        var actions = a.closest('.event-card-actions');
+        if (!m || !card || !actions) return;
+        e.preventDefault();
+        Array.prototype.forEach.call(pastGrid.querySelectorAll('.past-clip'), function (el) { el.parentNode.removeChild(el); });
+        var box = document.createElement('div');
+        box.className = 'past-clip';
+        var f = document.createElement('iframe');
+        f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(m[1]) + '?autoplay=1&rel=0&playsinline=1';
+        f.title = a.textContent.replace(/\s+/g, ' ').trim();
+        f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+        f.allowFullscreen = true;
+        box.appendChild(f);
+        actions.parentNode.insertBefore(box, actions);
+        box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+    }
+    var seePast = $('tour-see-past');
+    if (seePast) seePast.addEventListener('click', function () {
+      var t = $('past-performances-title');
+      if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
     loadEvents();
     initRetrieve();
     wireOverlayControls();
