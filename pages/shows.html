@@ -1306,6 +1306,11 @@
   #shows .venue-badge { padding: 0.4rem 0.75rem; font-size: 0.8rem; }
 }
 #shows .tour-see-past { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; margin-top: 0.5rem; padding: 0 0.75rem; font: inherit; font-size: 0.9rem; color: rgba(255,215,0,0.9); background: none; border: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+#shows .tour-book-top { margin-top: 1.1rem; padding-top: 1.1rem; border-top: 1px solid rgba(255,215,0,0.3); }
+#shows .tour-book-top p { margin: 0 0 0.75rem; font-size: 0.92rem; color: rgba(255,255,255,0.85); }
+#shows .tour-book-top-btn { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 48px; padding: 0.5rem; background: transparent; color: var(--color-primary, #ffd700); border: 1.5px solid var(--color-primary, #ffd700); text-decoration: none; white-space: nowrap; letter-spacing: 0.08em; }
+#shows .tour-book-top-btn:hover { background: rgba(255,215,0,0.12); }
+@media print { #shows .tour-book-top { display: none !important; } }
 #shows .past-clip { position: relative; width: 100%; aspect-ratio: 16 / 9; margin: 0.25rem 0 0.9rem; background: #000; border: 1px solid rgba(255,215,0,0.35); border-radius: 10px; overflow: hidden; }
 #shows .past-clip iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 #shows #ticket-fallback .night-cta-row .btn { width: 100%; white-space: nowrap; letter-spacing: 0.08em; padding-left: 0.5rem; padding-right: 0.5rem; }
@@ -1362,6 +1367,12 @@
           <button id="night-cta-notify" class="btn btn-primary btn-large" hidden>Get 2027 Alerts</button>
         </div>
         <button type="button" id="tour-see-past" class="tour-see-past">See what our shows are like</button>
+        <!-- Owner 2026-12-21 (ruling after the separation-of-concerns note): ONE booking button is allowed, here in the
+             top box, so a promoter can reach the booking page at once. Booking details themselves stay off this page. -->
+        <div class="tour-book-top">
+          <p>Promoters and venues: we are booking shows for 2027.</p>
+          <a class="btn btn-large tour-book-top-btn" href="https://goldbottoment-llc.com/#ent-quote" target="_blank" rel="noopener" aria-label="Booking information for L.A. Young &amp; Soul Society (opens in a new tab)">Booking Information</a>
+        </div>
       </div>
 
       <!-- Transient trouble state (2026-07-23 stale-while-revalidate fix): the
@@ -1592,8 +1603,8 @@
          ticket zone (S2 §2g — the page's soul now leads, not trails). One
          embed per page; the videos page (S4) is the media home. -->
 
-    <!-- Owner 2026-12-21: separation of concerns. This page = upcoming + past performances only. Booking links live on
-         the Connect page and the Gold Bottom site, never here. -->
+    <!-- Owner 2026-12-21: separation of concerns. This page = upcoming + past performances only. Booking details live on
+         the Connect page and the Gold Bottom site. The only booking control here is the one button in the top box. -->
 
     <!-- PAGE FOOTER (shows on mobile only) -->
     <footer class="page-footer">
