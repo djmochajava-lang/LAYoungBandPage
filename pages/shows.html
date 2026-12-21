@@ -1335,14 +1335,17 @@
            are 0 real shows. This "no shows on sale" copy is correct ONLY here,
            never for a transient fetch failure (that is #ticket-error below). -->
       <div id="ticket-fallback" class="upcoming-announcement scroll-reveal" hidden>
-        <h3>Check Back for Upcoming Shows</h3>
+        <h3>Our 2027 Schedule Is Taking Shape</h3>
         <p>
-          Something special is in the works. Stay connected so you don't miss
-          the next time L.A. Young hits the stage.
+          We are putting together our 2027 dates for The Phyllis Hyman Songbook
+          and for the L.A. Young &amp; Soul Society&trade; live band
+          &ldquo;Funky Soul Sister&rdquo; shows. Be the first to know when they are announced.
         </p>
-        <!-- The fake "Tickets Coming Soon" span is GONE (audit 2.1 / design D4):
-             a real listing renders above when a show exists; the one honest CTA
-             here is the notify zone below. -->
+        <!-- Owner 2026-12-21: the 2027 note is the only message here between tours. The sign-up button
+             (wants:'future-show') moved in from the old intro block; JS shows it when no show is listed. -->
+        <div class="night-cta-row" style="margin-top:1.25rem;">
+          <button id="night-cta-notify" class="btn btn-primary btn-large" hidden>Be the first to know</button>
+        </div>
       </div>
 
       <!-- Transient trouble state (2026-07-23 stale-while-revalidate fix): the
@@ -1380,75 +1383,8 @@
 
     </div><!-- /ticket-zone -->
 
-    <!-- Intro moved BELOW the current shows (owner 2026-10-14): on a phone the
-         show cards must be the first thing a fan sees, never a screen of
-         introduction that makes it look like there are no shows. -->
-    <!-- =========================================================
-         "THE NIGHT" — sell the night before selling the ticket
-         (internal-ref · spec §2g · S2)
-         Emotion first, tickets second. The dynamic event cards below
-         remain the transactional truth; this block sells the show.
-         ========================================================= -->
-    <div class="night-hero scroll-reveal">
-      <img class="night-hero-art"
-           src="images/artist/PhyllisHymanExperence.jpg"
-           alt="Phyllis Hyman show artwork — L.A. Young &amp; Soul Society&trade;"
-           loading="lazy">
-      <h2 class="night-hero-title">The Phyllis Hyman Songbook</h2>
-      <p class="night-hero-sub">For one night, her music is alive again.</p>
-
-      <!-- The promise (fan voice — what the night feels like, no logistics) -->
-      <p class="night-promise">
-        There are songs that don&rsquo;t age &mdash; they wait.
-        <em>Somewhere in My Lifetime. You Know How to Love Me. Living All
-        Alone.</em> For one night, a live band brings them back to the room
-        where they belong, sung full-voice by a woman who has spent twenty
-        years earning the right to sing them. Candlelight and contralto, the
-        songs that raised us &mdash; and the hush right before the first note.
-      </p>
-
-      <!-- Proof of concept: real quote, real footage, real recording -->
-      <div class="night-proof">
-        <blockquote class="night-quote">
-          &ldquo;&hellip;made you believe, for just one night, that the Queen
-          was alive and among us.&rdquo;
-          <cite>&mdash; Tony &ldquo;Doc&rdquo; Hardy, Jazz and Soul on Ice &bull; WPKN 89.5 FM</cite>
-        </blockquote>
-
-        <div class="night-video">
-          <div class="video-frame" style="position: relative;">
-            <video preload="metadata" playsinline muted controls
-                   src="Video/LAYoungWinery.mp4"
-                   poster="images/artist/LAYoung-CityWinery-cover.jpg"
-                   class="video-player"
-                   style="aspect-ratio: 800/700; object-fit: cover; object-position: center 59%; background: #000;">
-            </video>
-            <!-- Black gradient overlay to hide yellow tribute text below "Call for booking..." -->
-            <div style="position: absolute; bottom: 3px; left: 3px; right: 3px; height: 35px; background: linear-gradient(to bottom, transparent 0%, black 40%); border-radius: 0 0 9px 9px; pointer-events: none; z-index: 2;"></div>
-          </div>
-          <p class="night-media-caption">L.A. Young performing her Phyllis Hyman tribute at City Winery DC</p>
-        </div>
-
-        <div class="night-audio">
-          <audio controls preload="none" src="https://rklvvuzedmadydmohouu.supabase.co/storage/v1/object/public/artist-audio/LA-Young_No-One-Can-Love-You-More.mp3"></audio>
-          <p class="night-media-caption">L.A. Young &mdash; &ldquo;No One Can Love You More&rdquo; (Skip Scarborough) &mdash; her signature Phyllis Hyman tribute recording</p>
-        </div>
-      </div>
-
-      <!-- ONE CTA — variant chosen by the listing state (render-every-state):
-           shows listed → smooth-scroll to the ticket cards below;
-           none/unreachable → FAN capture (§1): "be the first to know" opens the
-           same notify sheet the cards use, but generic (wants:'future-show',
-           no eventId). The old venue "Bring this show to your city" booking CTA
-           is retired here — this is a FAN page; the small footer crosslink below
-           stays for the promoter who scrolls all the way down. -->
-      <div class="night-cta-row">
-        <!-- Hero "Get Tickets" button removed (owner 07-23): redundant on the Tour page —
-             the fan is already here and every show card carries its own ticket button.
-             This row now holds only the empty-state notify (shown when no shows are on sale). -->
-        <button id="night-cta-notify" class="btn btn-primary btn-large" hidden>No shows on sale yet &mdash; be the first to know</button>
-      </div>
-    </div>
+    <!-- 2026-12-21 (owner): the Phyllis Hyman Songbook intro (art, promise, quote, video, audio) moved to
+         pages/projects.html. The Tour page holds only upcoming shows and past performances. -->
 
     <!-- Retrieve Ticket -->
     <div class="retrieve-zone scroll-reveal">

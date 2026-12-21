@@ -6,6 +6,127 @@
     <p class="section-subtitle">What's cooking in the studio</p>
     <div class="music-content">
 
+      <!-- The Phyllis Hyman Songbook (owner 2026-12-21): moved here from the Tour page so that page holds only
+           upcoming shows and past performances. Same statement, art, quote, video and audio. -->
+      <style>
+.night-hero {
+  max-width: 780px;
+  margin: 0 auto 2.75rem;
+  text-align: center;
+}
+.night-hero-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  border: 1px solid rgba(255,215,0,0.25);
+  margin-bottom: 1.5rem;
+}
+.night-hero-title {
+  font-family: var(--font-primary, 'Playfair Display', serif);
+  font-size: clamp(1.7rem, 6vw, 2.4rem);
+  color: var(--color-primary, #ffd700);
+  margin: 0 0 0.35rem;
+  line-height: 1.15;
+}
+.night-hero-sub {
+  font-family: var(--font-primary, 'Playfair Display', serif);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: rgba(255,255,255,0.75);
+  margin: 0 0 1.25rem;
+}
+.night-promise {
+  font-family: var(--font-primary, 'Playfair Display', serif);
+  font-size: 1.06rem;
+  line-height: 1.85;
+  color: rgba(255,255,255,0.85);
+  margin: 0 auto 2rem;
+  max-width: 640px;
+}
+.night-promise em { color: #fff; }
+.night-proof {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+.night-quote {
+  margin: 0 auto;
+  max-width: 620px;
+  font-family: var(--font-primary, 'Playfair Display', serif);
+  font-style: italic;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: rgba(255,255,255,0.8);
+}
+.night-quote cite {
+  display: block;
+  margin-top: 0.5rem;
+  font-style: normal;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  color: rgba(255,215,0,0.7);
+}
+.night-media-caption {
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.5);
+  margin-top: 0.5rem;
+}
+.night-audio audio { width: 100%; max-width: 480px; }
+/* On this page the block sits over the studio photo: a dark panel keeps the words readable. */
+#phyllis-hyman-songbook { background: rgba(0,0,0,0.78); border: 1px solid rgba(255,215,0,0.25); border-radius: 14px; padding: 1.25rem 1.1rem 1.5rem; }
+#phyllis-hyman-songbook .night-proof { margin-bottom: 0; }
+      </style>
+      <div class="night-hero scroll-reveal" id="phyllis-hyman-songbook">
+      <img class="night-hero-art"
+           src="images/artist/PhyllisHymanExperence.jpg"
+           alt="Phyllis Hyman show artwork — L.A. Young &amp; Soul Society&trade;"
+           loading="lazy">
+      <h2 class="night-hero-title">The Phyllis Hyman Songbook</h2>
+      <p class="night-hero-sub">For one night, her music is alive again.</p>
+
+      <!-- The promise (fan voice — what the night feels like, no logistics) -->
+      <p class="night-promise">
+        There are songs that don&rsquo;t age &mdash; they wait.
+        <em>Somewhere in My Lifetime. You Know How to Love Me. Living All
+        Alone.</em> For one night, a live band brings them back to the room
+        where they belong, sung full-voice by a woman who has spent twenty
+        years earning the right to sing them. Candlelight and contralto, the
+        songs that raised us &mdash; and the hush right before the first note.
+      </p>
+
+      <!-- Proof of concept: real quote, real footage, real recording -->
+      <div class="night-proof">
+        <blockquote class="night-quote">
+          &ldquo;&hellip;made you believe, for just one night, that the Queen
+          was alive and among us.&rdquo;
+          <cite>&mdash; Tony &ldquo;Doc&rdquo; Hardy, Jazz and Soul on Ice &bull; WPKN 89.5 FM</cite>
+        </blockquote>
+
+        <div class="night-video">
+          <div class="video-frame" style="position: relative;">
+            <video preload="metadata" playsinline muted controls
+                   src="Video/LAYoungWinery.mp4"
+                   poster="images/artist/LAYoung-CityWinery-cover.jpg"
+                   class="video-player"
+                   style="aspect-ratio: 800/700; object-fit: cover; object-position: center 59%; background: #000;">
+            </video>
+            <!-- Black gradient overlay to hide yellow tribute text below "Call for booking..." -->
+            <div style="position: absolute; bottom: 3px; left: 3px; right: 3px; height: 35px; background: linear-gradient(to bottom, transparent 0%, black 40%); border-radius: 0 0 9px 9px; pointer-events: none; z-index: 2;"></div>
+          </div>
+          <p class="night-media-caption">L.A. Young performing her Phyllis Hyman tribute at City Winery DC</p>
+        </div>
+
+        <div class="night-audio">
+          <audio controls preload="none" src="https://rklvvuzedmadydmohouu.supabase.co/storage/v1/object/public/artist-audio/LA-Young_No-One-Can-Love-You-More.mp3"></audio>
+          <p class="night-media-caption">L.A. Young &mdash; &ldquo;No One Can Love You More&rdquo; (Skip Scarborough) &mdash; her signature Phyllis Hyman tribute recording</p>
+        </div>
+      </div>
+      </div>
+
+      <div class="divider"></div>
+
       <!-- Studio Production Team Photo -->
       <div class="studio-photo scroll-reveal">
         <img
