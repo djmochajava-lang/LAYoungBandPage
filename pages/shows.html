@@ -1297,6 +1297,24 @@
 }
 </style>
 
+<style>
+/* Tour page polish (Experience Owner review 2026-12-21) */
+@media (max-width: 480px) {
+  #shows .section-title { font-size: clamp(1.7rem, 8vw, 2.4rem); letter-spacing: 0.08em; }
+  #shows .section-subtitle { letter-spacing: 0.04em; }
+  #shows .venue-list { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 0.5rem; }
+  #shows .venue-badge { padding: 0.4rem 0.75rem; font-size: 0.8rem; }
+}
+#shows .tour-book-link { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; margin-top: 0.5rem; padding: 0 0.75rem; font-size: 0.9rem; color: rgba(255,215,0,0.85); text-decoration: underline; text-underline-offset: 3px; }
+#shows .tour-book { text-align: center; margin: 2.25rem auto 0; max-width: 420px; }
+#shows .tour-book p { margin: 0 0 0.75rem; font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.7); }
+#shows .tour-book-btn { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 48px; background: transparent; color: var(--color-primary, #ffd700); border: 1.5px solid var(--color-primary, #ffd700); text-decoration: none; text-align: center; }
+#shows .tour-book-btn:hover { background: rgba(255,215,0,0.12); }
+#shows #ticket-fallback .night-cta-row .btn { width: 100%; white-space: nowrap; letter-spacing: 0.08em; padding-left: 0.5rem; padding-right: 0.5rem; }
+#shows .tour-book-btn { letter-spacing: 0.04em; font-size: 0.95rem; padding: 0.6rem 0.75rem; text-transform: none; }
+#shows .venue-badge { width: auto; flex: 0 0 auto; }
+@media print { #shows .tour-book, #shows .tour-book-link { display: none !important; } }
+</style>
 <section class="section tour-section" id="shows">
   <div class="container">
     <h2 class="section-title">Performances</h2>
@@ -1335,17 +1353,19 @@
            are 0 real shows. This "no shows on sale" copy is correct ONLY here,
            never for a transient fetch failure (that is #ticket-error below). -->
       <div id="ticket-fallback" class="upcoming-announcement scroll-reveal" hidden>
-        <h3>Our 2027 Schedule Is Taking Shape</h3>
+        <h3>2027 Shows Are on the Way</h3>
         <p>
-          We are putting together our 2027 dates for The Phyllis Hyman Songbook
-          and for the L.A. Young &amp; Soul Society&trade; live band
-          &ldquo;Funky Soul Sister&rdquo; shows. Be the first to know when they are announced.
+          The Phyllis Hyman Songbook, Phyllis Hyman&rsquo;s music sung live by
+          L.A. Young with a full band, and our &ldquo;Funky Soul Sister&rdquo; shows are
+          coming in 2027. Join the list and you will hear first, the moment dates
+          and tickets are announced.
         </p>
-        <!-- Owner 2026-12-21: the 2027 note is the only message here between tours. The sign-up button
-             (wants:'future-show') moved in from the old intro block; JS shows it when no show is listed. -->
+        <!-- Owner 2026-12-21: the 2027 note is the only message here between tours. Wording and the booking
+             link per the Experience Owner review 12-21. Button label matches the Linktree "Get 2027 Alerts". -->
         <div class="night-cta-row" style="margin-top:1.25rem;">
-          <button id="night-cta-notify" class="btn btn-primary btn-large" hidden>Be the first to know</button>
+          <button id="night-cta-notify" class="btn btn-primary btn-large" hidden>Get 2027 Alerts</button>
         </div>
+        <a class="tour-book-link" href="https://goldbottoment-llc.com/#ent-quote" target="_blank" rel="noopener" aria-label="Booking an event? Request info (opens in a new tab)">Booking an event? Request info</a>
       </div>
 
       <!-- Transient trouble state (2026-07-23 stale-while-revalidate fix): the
@@ -1441,7 +1461,7 @@
          Notify buttons; the SoR reconciler keys them by show_key = the venue id.
          ========================================================= -->
     <h2 class="section-title">Past Performances</h2>
-    <p class="section-subtitle">Missed one? Be the first to know when she returns.</p>
+    <p class="section-subtitle">Recent rooms: Blues Alley, City Winery, Keystone Korner. Be the first to know when she returns.</p>
 
     <div class="ticket-events-grid" id="past-performances">
       <!-- City Winery Pittsburgh — Sun Dec 20, 2026 brunch (performed). Moved here 2026-12-21 (owner), top of the list
@@ -1451,7 +1471,7 @@
         <img class="event-card-img" src="images/artist/cw-pittsburgh-tribute-dec20-card.jpg" alt="L.A. Young &amp; Soul Society&trade; — City Winery Pittsburgh, Sunday December 20, 2026" loading="lazy">
         <h3 class="event-card-name">The Phyllis Hyman Songbook</h3>
         <div class="event-card-date">Sunday, December 20, 2026 &middot; City Winery Pittsburgh &middot; A Soulful Brunch</div>
-        <p class="event-card-desc">Thank you, Pittsburgh! Our first soulful brunch at City Winery Pittsburgh was one to remember. L.A. Young &amp; Soul Society&trade; can&rsquo;t wait to come back. <span style="display:block; margin-top:.5rem; font-size:.72rem; opacity:.65">An independent production, not affiliated with or endorsed by the Estate of Phyllis Hyman.</span></p>
+        <p class="event-card-desc">Thank you, Pittsburgh! Our first soulful brunch at City Winery Pittsburgh was one to remember. L.A. Young &amp; Soul Society&trade; can&rsquo;t wait to come back. <span style="display:block; margin-top:.5rem; font-size:.78rem; opacity:.78">An independent production, not affiliated with or endorsed by the Estate of Phyllis Hyman.</span></p>
         <div class="event-summary-row"><div class="event-summary-info"><span class="event-summary-price event-summary-ext">Performed Sunday, December 20, 2026</span></div></div>
         <div class="event-card-actions" style="grid-template-columns:1fr;"><button type="button" class="btn btn-primary btn-large lay-notify-btn" data-notify-id="venue-city-winery-pittsburgh" data-notify-name="City Winery Pittsburgh" data-notify-state="past" data-notify-wants="return-venue">Notify me when she&rsquo;s back at City Winery Pittsburgh</button></div>
       </div>
@@ -1503,7 +1523,7 @@
         <img class="event-card-img" src="images/artist/blues-alley-songbook-nov19-card-v2.jpg" alt="Blues Alley Jazz and Gold Bottom Ent. LLC present The Phyllis Hyman Songbook, performed live by L.A. Young &amp; Soul Society&trade;, Thursday, November 19, 2026" loading="lazy">
         <h3 class="event-card-name">The Phyllis Hyman Songbook</h3>
         <div class="event-card-date">Thursday, November 19, 2026 &middot; Blues Alley, Washington, DC</div>
-        <p class="event-card-desc">Thank you, D.C.! Phyllis Hyman&rsquo;s songs came back to the Blues Alley stage she once played, and the 7:00 PM show sold out. L.A. Young &amp; Soul Society&trade; can&rsquo;t wait to come back. <span style="display:block; margin-top:.5rem; font-size:.72rem; opacity:.65">An independent production, not affiliated with or endorsed by the Estate of Phyllis Hyman.</span></p>
+        <p class="event-card-desc">Thank you, D.C.! Phyllis Hyman&rsquo;s songs came back to the Blues Alley stage she once played, and the 7:00 PM show sold out. L.A. Young &amp; Soul Society&trade; can&rsquo;t wait to come back. <span style="display:block; margin-top:.5rem; font-size:.78rem; opacity:.78">An independent production, not affiliated with or endorsed by the Estate of Phyllis Hyman.</span></p>
         <div class="event-summary-row"><div class="event-summary-info"><span class="event-summary-price event-summary-ext">Performed Thursday, November 19, 2026</span></div></div>
         <div class="event-card-actions" style="grid-template-columns:1fr;"><button type="button" class="btn btn-primary btn-large lay-notify-btn" data-notify-id="venue-blues-alley-washington-dc" data-notify-name="Blues Alley" data-notify-state="past" data-notify-wants="return-venue">Notify me when she&rsquo;s back at Blues Alley</button><a class="btn btn-large tier-btn-notify" href="https://www.youtube.com/watch?v=qH0MAvL9Rds" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;" aria-label="Watch the clip of Meet Me on the Moon, live at Blues Alley, 9:30 PM show, on YouTube (opens in a new tab)">Watch the clip: &ldquo;Meet Me on the Moon&rdquo;</a><a class="btn btn-large tier-btn-notify" href="https://www.youtube.com/watch?v=FUdPBNnr8bQ" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;" aria-label="Watch the clip of You Know How to Love Me, live at Blues Alley, 7:00 PM show, on YouTube (opens in a new tab)">Watch the clip: &ldquo;You Know How to Love Me&rdquo;</a></div>
       </div>
@@ -1514,7 +1534,7 @@
         <img class="event-card-img" src="images/artist/cw-stlouis-tribute-nov5-card.jpg" alt="L.A. Young &amp; Soul Society&trade; — City Winery St. Louis, Thursday November 5, 2026" loading="lazy">
         <h3 class="event-card-name">The Phyllis Hyman Songbook</h3>
         <div class="event-card-date">Thursday, November 5, 2026 &middot; City Winery St. Louis</div>
-        <p class="event-card-desc">Thank you, St. Louis! Our first night at City Winery St. Louis was one to remember. L.A. Young &amp; Soul Society&trade; can&rsquo;t wait to come back. <span style="display:block; margin-top:.5rem; font-size:.72rem; opacity:.65">An independent tribute production, not affiliated with or endorsed by the Estate of Phyllis Hyman.</span></p>
+        <p class="event-card-desc">Thank you, St. Louis! Our first night at City Winery St. Louis was one to remember. L.A. Young &amp; Soul Society&trade; can&rsquo;t wait to come back. <span style="display:block; margin-top:.5rem; font-size:.78rem; opacity:.78">An independent production, not affiliated with or endorsed by the Estate of Phyllis Hyman.</span></p>
         <div class="event-summary-row"><div class="event-summary-info"><span class="event-summary-price event-summary-ext">Performed Thursday, November 5, 2026</span></div></div>
         <div class="event-card-actions" style="grid-template-columns:1fr;"><button type="button" class="btn btn-primary btn-large lay-notify-btn" data-notify-id="venue-city-winery-st-louis" data-notify-name="City Winery St. Louis" data-notify-state="past" data-notify-wants="return-venue">Notify me when she&rsquo;s back at City Winery St. Louis</button><a class="btn btn-large tier-btn-notify" href="https://www.youtube.com/watch?v=odXmo6eyXBk" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;" aria-label="Watch the clip of L.A. Young &amp; Soul Society live at City Winery St. Louis on YouTube (opens in a new tab)">Watch the clip on YouTube</a></div>
       </div>
@@ -1526,7 +1546,7 @@
         <img class="event-card-img" src="images/artist/cw-chicago-nov3-2026-card.jpg" alt="L.A. Young &amp; Soul Society on stage at City Winery Chicago before a full room, November 3, 2026" loading="lazy">
         <h3 class="event-card-name">The Phyllis Hyman Songbook</h3>
         <div class="event-card-date">Tuesday, November 3, 2026 &middot; City Winery Chicago</div>
-        <p class="event-card-desc">Thank you, Chicago! You filled City Winery and made our first night in the Windy City one to remember. L.A. Young &amp; Soul Society&trade; can&rsquo;t wait to come back. <span style="display:block; margin-top:.5rem; font-size:.72rem; opacity:.65">An independent tribute production, not affiliated with or endorsed by the Estate of Phyllis Hyman.</span></p>
+        <p class="event-card-desc">Thank you, Chicago! You filled City Winery and made our first night in the Windy City one to remember. L.A. Young &amp; Soul Society&trade; can&rsquo;t wait to come back. <span style="display:block; margin-top:.5rem; font-size:.78rem; opacity:.78">An independent production, not affiliated with or endorsed by the Estate of Phyllis Hyman.</span></p>
         <div class="event-summary-row"><div class="event-summary-info"><span class="event-summary-price event-summary-ext">Performed Tuesday, November 3, 2026</span></div></div>
         <div class="event-card-actions" style="grid-template-columns:1fr;"><button type="button" class="btn btn-primary btn-large lay-notify-btn" data-notify-id="venue-city-winery-chicago" data-notify-name="City Winery Chicago" data-notify-state="past" data-notify-wants="return-venue">Notify me when she&rsquo;s back at City Winery Chicago</button><a class="btn btn-large tier-btn-notify" href="https://www.youtube.com/watch?v=SQNSCITjV_Y" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;" aria-label="Watch the clip of L.A. Young &amp; Soul Society live at City Winery Chicago on YouTube (opens in a new tab)">Watch the clip on YouTube</a></div>
       </div>
@@ -1545,128 +1565,8 @@
 
     <div class="divider"></div>
 
-    <!-- =========================================================
-         EXISTING CONTENT BELOW — unchanged
-         ========================================================= -->
-
-    <h2 class="section-title">What to Expect Live</h2>
-    <p class="section-subtitle">Every show is a different experience</p>
-
-    <div class="shows-grid">
-
-      <!-- Solo w/ Tracks -->
-      <div class="show-card scroll-reveal">
-        <div class="show-card-icon">&#127908;</div>
-        <h3 class="show-card-title">Solo w/ Tracks</h3>
-        <p class="show-card-desc">
-          L.A. Young delivers a powerful solo performance backed by
-          professional studio tracks. All the energy, streamlined for any stage.
-        </p>
-        <span class="show-card-tag">Clubs &bull; Private Events &bull; Showcases</span>
-      </div>
-
-      <!-- Acoustic Duo -->
-      <div class="show-card scroll-reveal delay-1">
-        <div class="show-card-icon">&#127928;</div>
-        <h3 class="show-card-title">Acoustic Duo</h3>
-        <p class="show-card-desc">
-          An intimate, stripped-down set with L.A. Young and an accompanist.
-          Soulful, warm, and perfect for up-close settings.
-        </p>
-        <span class="show-card-tag">Lounges &bull; Wine Bars &bull; Intimate Venues</span>
-      </div>
-
-      <!-- Small Band -->
-      <div class="show-card scroll-reveal delay-2">
-        <div class="show-card-icon">&#127929;</div>
-        <h3 class="show-card-title">Small Band</h3>
-        <p class="show-card-desc">
-          L.A. Young with a tight 4-piece band &mdash; keys, bass, guitar, and drums.
-          The perfect balance of power and intimacy for mid-size venues.
-        </p>
-        <span class="show-card-tag">Corporate Events &bull; Receptions &bull; Supper Clubs</span>
-      </div>
-
-      <!-- Full Band -->
-      <div class="show-card scroll-reveal delay-3">
-        <div class="show-card-icon">&#127929;</div>
-        <h3 class="show-card-title">Full Band</h3>
-        <p class="show-card-desc">
-          The complete L.A. Young experience. A high-energy, fully-produced
-          show with a live band featuring keys, bass, guitar, sax, and drums.
-        </p>
-        <span class="show-card-tag">Concerts &bull; Festivals &bull; Large Venues</span>
-      </div>
-
-      <!-- Full Show -->
-      <div class="show-card scroll-reveal delay-4">
-        <div class="show-card-icon">&#10024;</div>
-        <h3 class="show-card-title">Full Show Production</h3>
-        <p class="show-card-desc">
-          The ultimate L.A. Young production &mdash; full band with backup singers,
-          multimedia elements, costume changes, and theatrical staging. A headline experience.
-        </p>
-        <span class="show-card-tag">Galas &bull; Theaters &bull; Black-Tie Events &bull; Festivals</span>
-      </div>
-
-      <!-- Tribute Shows -->
-      <div class="show-card scroll-reveal delay-5">
-        <div class="show-card-icon">&#127775;</div>
-        <h3 class="show-card-title">Tribute Shows</h3>
-        <p class="show-card-desc">
-          Honoring the legends of soul, R&amp;B, and jazz. The Phyllis Hyman Songbook,
-          The Sade Tribute, and more &mdash; relive the classics with L.A. Young's signature style.
-        </p>
-        <span class="show-card-tag">Tribute Nights &bull; Theater Shows &bull; Special Events</span>
-      </div>
-
-      <!-- Corporate Events -->
-      <div class="show-card scroll-reveal delay-6">
-        <div class="show-card-icon">&#127970;</div>
-        <h3 class="show-card-title">Corporate Events</h3>
-        <p class="show-card-desc">
-          Professional entertainment tailored for corporate functions.
-          Elegant performances that set the perfect tone for your event.
-        </p>
-        <span class="show-card-tag">Conferences &bull; Award Dinners &bull; Receptions</span>
-      </div>
-
-      <!-- Studio Recording -->
-      <div class="show-card scroll-reveal delay-7">
-        <div class="show-card-icon">&#127899;</div>
-        <h3 class="show-card-title">Studio Recording</h3>
-        <p class="show-card-desc">
-          Professional studio sessions with L.A. Young. From vocal features
-          to full production, bring your project to life with top-tier talent.
-        </p>
-        <span class="show-card-tag">Features &bull; Collaborations &bull; Sessions</span>
-      </div>
-
-      <!-- Hosting Services -->
-      <div class="show-card scroll-reveal delay-8">
-        <div class="show-card-icon">&#127897;</div>
-        <h3 class="show-card-title">Hosting &amp; MC</h3>
-        <p class="show-card-desc">
-          Need a host with stage presence and charm? L.A. Young brings energy
-          and professionalism as emcee for concerts, showcases, and events.
-        </p>
-        <span class="show-card-tag">Showcases &bull; Award Shows &bull; Community Events</span>
-      </div>
-
-      <!-- LA with DJ -->
-      <div class="show-card scroll-reveal delay-9">
-        <div class="show-card-icon">&#127926;</div>
-        <h3 class="show-card-title">L.A. with DJ</h3>
-        <p class="show-card-desc">
-          L.A. Young teams up with DJ Mocha Java for a high-energy party vibe.
-          Live vocals over curated mixes that keep the crowd moving all night.
-        </p>
-        <span class="show-card-tag">Parties &bull; Group Events &bull; Nightlife</span>
-      </div>
-
-    </div>
-
-    <div class="divider"></div>
+    <!-- 2026-12-21 (owner: Tour page = upcoming + past shows only; EO review): the "What to Expect Live" format
+         grid was removed from this page. It is in git history (before this commit) if it is wanted elsewhere. -->
 
     <!-- Past Venues — always the LAST section on the page (owner 2026-10-14) -->
     <div class="past-venues scroll-reveal delay-1" style="margin-top:3rem;">
@@ -1696,12 +1596,11 @@
          ticket zone (S2 §2g — the page's soul now leads, not trails). One
          embed per page; the videos page (S4) is the media home. -->
 
-    <!-- Subtle booking link for promoters -->
-    <p style="text-align:center;font-size:0.8rem;color:rgba(255,255,255,0.35);margin-top:2rem;letter-spacing:0.02em;">
-      Interested in booking L.A. Young for your event?
-      <a href="https://goldbottoment-llc.com/#ent-quote" target="_blank"
-         style="color:rgba(255,215,0,0.45);text-decoration:none;border-bottom:1px solid rgba(255,215,0,0.2);">Request info &rarr;</a>
-    </p>
+    <!-- Booking path for promoters (EO 12-21: a real button under the venue list, not a 16px link) -->
+    <div class="tour-book">
+      <p>Booking inquiries</p>
+      <a class="btn btn-large tour-book-btn" href="https://goldbottoment-llc.com/#ent-quote" target="_blank" rel="noopener" aria-label="Book L.A. Young &amp; Soul Society: request info (opens in a new tab)">Book L.A. Young &amp; Soul Society&trade;</a>
+    </div>
 
     <!-- PAGE FOOTER (shows on mobile only) -->
     <footer class="page-footer">
@@ -2555,6 +2454,9 @@
     var hasStatic = !!(grid && grid.querySelector('.event-card'));
     if (hasStatic) { hideEl('ticket-fallback'); } else { showEl('ticket-fallback'); }
     updateNightCTA(hasStatic);
+    // EO 12-21: no show on sale ⇒ no ticket to look up. Back automatically when a card is listed.
+    var rz = document.querySelector('.retrieve-zone');
+    if (rz) rz.hidden = !hasStatic;
   }
 
   /* Honest transient-trouble state (fetch failed, no cached shows). Never the
