@@ -199,10 +199,6 @@
   object-position: center 15%;
 }
 
-[data-member="kevin-robinson"] .band-member-photo img {
-  object-position: center 25%;
-}
-
 /* Read More Button */
 .band-readmore-btn {
   margin-top: var(--spacing-sm);
