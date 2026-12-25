@@ -180,8 +180,19 @@
   object-position: center 30%;
 }
 
-[data-member="eugene-chapman"] .band-member-photo img {
-  object-position: center 18%;
+/* No photo on file yet: initials in the same circle */
+.band-member-photo--initials {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(145deg, #2a2118, #15110c);
+  border: 1px solid rgba(212, 175, 55, 0.55);
+}
+.band-member-photo--initials span {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 2rem;
+  letter-spacing: 0.06em;
+  color: #d4af37;
 }
 
 [data-member="jimmy-carney"] .band-member-photo img {
